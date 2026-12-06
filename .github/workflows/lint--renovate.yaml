@@ -11,7 +11,7 @@ env:
   # renovate: datasource=npm depName=pnpm
   PNPM_VERSION: "12.26"
   # renovate: datasource=npm depName=renovate
-  RENOVATE_VERSION: "45.14"
+  RENOVATE_VERSION: "45.16"
 jobs:
   validate:
     runs-on: ubuntu-latest
