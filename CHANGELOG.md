@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.13.0](https://github.com/oakcask/git-toolbox/compare/git-toolbox-v2.12.1...git-toolbox-v2.13.0) (2026-12-07)
+
+
+### Features
+
+* **git-dah:** support SHA256 object format ([#570](https://github.com/oakcask/git-toolbox/issues/570)) ([0685529](https://github.com/oakcask/git-toolbox/commit/06855293fe9f4f55c39f256cab4aca10b02d78ea))
+
+
+### Bug Fixes
+
+* **deps:** update rust crate clap to 4.6.10 ([#563](https://github.com/oakcask/git-toolbox/issues/563)) ([56fd09f](https://github.com/oakcask/git-toolbox/commit/56fd09f72304925f11583b8034b9f02069e3ce19))
+
 ## [2.12.1](https://github.com/oakcask/git-toolbox/compare/git-toolbox-v2.12.0...git-toolbox-v2.12.1) (2026-11-22)
 
 
