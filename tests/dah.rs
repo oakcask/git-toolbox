@@ -180,6 +180,101 @@ fn commit_with_raw_message(repo: &Repository, message: &[u8]) {
 }
 
 #[test]
+fn git_dah_commits_and_pushes_in_sha256_repository() {
+    let tmpdir = TempDir::new().unwrap();
+    let worktree_root = tmpdir.path().join("worktree");
+    let origin_root = tmpdir.path().join("origin.git");
+    fs::create_dir(&worktree_root).unwrap();
+
+    let git = |path: &Path, args: &[&str]| {
+        let output = Command::new("git")
+            .current_dir(path)
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "git {args:?} failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    };
+    git(
+        tmpdir.path(),
+        &[
+            "init",
+            "--bare",
+            "--object-format=sha256",
+            "--initial-branch=main",
+            origin_root.to_str().unwrap(),
+        ],
+    );
+    git(
+        &worktree_root,
+        &["init", "--object-format=sha256", "--initial-branch=main"],
+    );
+    git(&worktree_root, &["config", "user.name", "t"]);
+    git(&worktree_root, &["config", "user.email", "t@example.com"]);
+    git(&worktree_root, &["config", "commit.gpgsign", "false"]);
+    git(&worktree_root, &["config", "init.defaultbranch", "main"]);
+    fs::write(worktree_root.join("tracked.txt"), "base\n").unwrap();
+    git(&worktree_root, &["add", "tracked.txt"]);
+    git(&worktree_root, &["commit", "-m", "base"]);
+    git(
+        &worktree_root,
+        &["remote", "add", "origin", origin_root.to_str().unwrap()],
+    );
+    git(&worktree_root, &["push", "-u", "origin", "main"]);
+    fs::write(worktree_root.join("tracked.txt"), "sha256\n").unwrap();
+
+    let editor_path = tmpdir.path().join("git-editor.sh");
+    fs::write(
+        &editor_path,
+        "#!/bin/sh\nprintf '%s\\n' 'SHA256 change' > \"$1\"\n",
+    )
+    .unwrap();
+    let mut perms = fs::metadata(&editor_path).unwrap().permissions();
+    perms.set_mode(0o755);
+    fs::set_permissions(&editor_path, perms).unwrap();
+    let output = Command::new(git_dah_exe())
+        .current_dir(&worktree_root)
+        .env("GIT_EDITOR", &editor_path)
+        .args(["--step", "--no-fetch"])
+        .output()
+        .unwrap();
+    assert_success(&output);
+
+    let repo = Repository::open(&worktree_root).unwrap();
+    assert_eq!(
+        Status::INDEX_MODIFIED,
+        repo.status_file(Path::new("tracked.txt")).unwrap()
+    );
+
+    let output = Command::new(git_dah_exe())
+        .current_dir(&worktree_root)
+        .env("GIT_EDITOR", &editor_path)
+        .output()
+        .unwrap();
+    assert_success(&output);
+
+    let repo = Repository::open(&worktree_root).unwrap();
+    let branch = current_branch(&repo);
+    assert_branch_matches(&branch, r"\Asha256-change-dah[0-9a-z]{26}\z");
+    assert_eq!("SHA256 change", head_message(&repo));
+    assert_eq!("sha256\n", head_blob_text(&repo, "tracked.txt"));
+    let head_oid = repo.head().unwrap().target().unwrap();
+    assert_eq!(64, head_oid.to_string().len());
+    let origin = Repository::open_bare(&origin_root).unwrap();
+    assert_eq!(
+        head_oid,
+        origin
+            .find_reference(&format!("refs/heads/{branch}"))
+            .unwrap()
+            .target()
+            .unwrap()
+    );
+}
+
+#[test]
 fn git_dah_step_stages_only_one_action() {
     let fixture = DahFixture::new();
     fs::write(fixture.worktree_root.join("tracked.txt"), "step\n").unwrap();
