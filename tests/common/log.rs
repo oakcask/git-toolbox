@@ -21,7 +21,7 @@ impl CapturedLog {
     }
 
     fn take(&mut self) -> Vec<LogRecord> {
-        self.buf.drain(..).collect()
+        std::mem::take(&mut self.buf)
     }
 }
 
