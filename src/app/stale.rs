@@ -226,7 +226,7 @@ fn remove_branch_worktrees(
 ) -> Result<bool, Box<dyn Error>> {
     let mut success = true;
     for name in repo.worktrees()?.iter() {
-        let name = name?.ok_or_else(|| io::Error::other("worktree name is not valid UTF-8"))?;
+        let name = name?;
         if let Err(error) = remove_branch_worktree(repo, name, branch_name, mode) {
             warn!("failed to remove worktree '{name}' for branch '{branch_name}': {error}");
             success = false;
@@ -346,30 +346,28 @@ impl LocalBranchVisitor {
     }
 
     fn match_branch(&self, branch: &Branch) -> Result<bool, Box<dyn Error>> {
-        match branch.name()? {
-            None => Ok(false),
-            Some(branch_name) => {
-                if branch.is_head() {
-                    info!("branch '{branch_name}' ignored. NOTE: HEAD branch is always ignored.");
-                    Ok(false)
-                } else if self
-                    .protected_branches
-                    .as_ref()
-                    .is_some_and(|protected| protected.is_match(branch_name))
-                {
-                    info!(
-                        "branch '{branch_name}' ignored. NOTE: protected branches from dah.protectedbranch are always ignored."
-                    );
-                    Ok(false)
-                } else if self.branches.is_empty() {
-                    Ok(true)
-                } else {
-                    Ok(self
-                        .branches
-                        .iter()
-                        .any(|prefix| branch_name.starts_with(prefix)))
-                }
-            }
+        let Ok(branch_name) = std::str::from_utf8(branch.name_bytes()?) else {
+            return Ok(false);
+        };
+        if branch.is_head() {
+            info!("branch '{branch_name}' ignored. NOTE: HEAD branch is always ignored.");
+            Ok(false)
+        } else if self
+            .protected_branches
+            .as_ref()
+            .is_some_and(|protected| protected.is_match(branch_name))
+        {
+            info!(
+                "branch '{branch_name}' ignored. NOTE: protected branches from dah.protectedbranch are always ignored."
+            );
+            Ok(false)
+        } else if self.branches.is_empty() {
+            Ok(true)
+        } else {
+            Ok(self
+                .branches
+                .iter()
+                .any(|prefix| branch_name.starts_with(prefix)))
         }
     }
 }
@@ -700,7 +698,7 @@ mod tests {
         let visitor = create_local_branch_visitor(&repo)?;
 
         let selected = visitor.for_each_branches(&repo, Vec::new(), |mut names, branch| {
-            names.push(branch.name()?.unwrap().to_owned());
+            names.push(branch.name()?.to_owned());
             Ok(names)
         })?;
 
@@ -718,7 +716,7 @@ mod tests {
         visitor.since = Some(Local::now() + Duration::days(1));
 
         let selected = visitor.for_each_branches(&repo, Vec::new(), |mut names, branch| {
-            names.push(branch.name()?.unwrap().to_owned());
+            names.push(branch.name()?.to_owned());
             Ok(names)
         })?;
 

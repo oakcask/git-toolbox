@@ -22,7 +22,7 @@ pub fn git_init_with_initial_commit<P: AsRef<Path>>(
     timestamp: Time,
 ) -> Repository {
     let mut opts = RepositoryInitOptions::new();
-    opts.initial_head(head_name);
+    opts.initial_head(head_name).unwrap();
     let repo = Repository::init_opts(path, &opts).unwrap();
     git_commit_at(
         &repo,
