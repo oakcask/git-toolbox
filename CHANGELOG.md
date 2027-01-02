@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.13.0](https://github.com/oakcask/git-toolbox/compare/git-toolbox-v2.12.1...git-toolbox-v2.13.0) (2027-01-02)
+
+
+### Features
+
+* **git-dah:** support SHA256 object format ([#570](https://github.com/oakcask/git-toolbox/issues/570)) ([0685529](https://github.com/oakcask/git-toolbox/commit/06855293fe9f4f55c39f256cab4aca10b02d78ea))
+
+
+### Bug Fixes
+
+* **deps:** update rust crate chrono to 0.4.46 ([#574](https://github.com/oakcask/git-toolbox/issues/574)) ([dbd7379](https://github.com/oakcask/git-toolbox/commit/dbd7379633095a4a0f716d8cec32d86a8641e270))
+* **deps:** update rust crate clap to 4.6.10 ([#563](https://github.com/oakcask/git-toolbox/issues/563)) ([56fd09f](https://github.com/oakcask/git-toolbox/commit/56fd09f72304925f11583b8034b9f02069e3ce19))
+* **deps:** update rust crate env_logger to 0.11.13 ([#575](https://github.com/oakcask/git-toolbox/issues/575)) ([6245e23](https://github.com/oakcask/git-toolbox/commit/6245e235fdfb417f71db68e91d3aa4d508d44829))
+* **deps:** update rust crate git2 to 0.22.0 ([#578](https://github.com/oakcask/git-toolbox/issues/578)) ([2f0ec43](https://github.com/oakcask/git-toolbox/commit/2f0ec43fd1f1824511989484231ed2268f7fef99))
+* **deps:** update rust crate thiserror to 2.0.24 ([#576](https://github.com/oakcask/git-toolbox/issues/576)) ([f1b38ae](https://github.com/oakcask/git-toolbox/commit/f1b38ae03f2143bb1f0cf803f1127f1c1ffede18))
+* **deps:** update rust crate thiserror to 2.0.27 ([#579](https://github.com/oakcask/git-toolbox/issues/579)) ([9b67474](https://github.com/oakcask/git-toolbox/commit/9b6747452a15f187bdf8048e2d18ae1f703ed85c))
+* **deps:** update rust crate thiserror to 2.0.28 ([#580](https://github.com/oakcask/git-toolbox/issues/580)) ([83c8b7b](https://github.com/oakcask/git-toolbox/commit/83c8b7bbf8baf37de3d6cd150ccbae9c79dcb8c1))
+* **deps:** update rust crate thiserror to 2.0.30 ([#581](https://github.com/oakcask/git-toolbox/issues/581)) ([1ef8320](https://github.com/oakcask/git-toolbox/commit/1ef83206deaaf0a2feb7ce245f37aae1feee5515))
+* **deps:** update rust crate thiserror to 2.0.31 ([#582](https://github.com/oakcask/git-toolbox/issues/582)) ([ba4b8de](https://github.com/oakcask/git-toolbox/commit/ba4b8de2885338738b0fd63a4f0acbf3cb320353))
+* **deps:** update rust crate thiserror to 2.0.32 ([#583](https://github.com/oakcask/git-toolbox/issues/583)) ([8c96043](https://github.com/oakcask/git-toolbox/commit/8c96043c8ddb4ad864c16e90ac418a073448d1a6))
+
 ## [2.12.1](https://github.com/oakcask/git-toolbox/compare/git-toolbox-v2.12.0...git-toolbox-v2.12.1) (2026-11-22)
 
 
